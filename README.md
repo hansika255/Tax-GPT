@@ -2,8 +2,6 @@
 
 Full-stack app: **Next.js 14 + TypeScript + Tailwind** frontend, **FastAPI + MongoDB** backend, **OpenAI + ChromaDB (RAG)** for the AI assistant.
 
-**👉 To run and deploy it, follow [`DEPLOYMENT.md`](./DEPLOYMENT.md)** (VS Code, MongoDB Atlas, Render, Vercel).
-
 ## What's included
 
 | Area | Status |

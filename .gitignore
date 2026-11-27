@@ -11,3 +11,4 @@ chroma_db/
 *.log
 .DS_Store
 deployment.md
+/DEPLOYMENT.md
