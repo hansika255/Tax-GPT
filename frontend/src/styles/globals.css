@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 224 76% 58%;
+    --primary-foreground: 0 0% 100%;
+    --muted: 220 20% 96%;
+    --muted-foreground: 220 10% 46%;
+    --border: 220 15% 91%;
+    --radius: 0.875rem;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 20% 96%;
+    --card: 222 40% 9%;
+    --card-foreground: 210 20% 96%;
+    --primary: 224 82% 65%;
+    --primary-foreground: 222 47% 6%;
+    --muted: 222 30% 14%;
+    --muted-foreground: 220 10% 65%;
+    --border: 222 25% 18%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10;
+  }
+
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  .prose-chat {
+    @apply text-sm leading-relaxed;
+  }
+  .prose-chat p {
+    @apply mb-2 last:mb-0;
+  }
+  .prose-chat ul {
+    @apply mb-2 list-disc space-y-1 pl-5;
+  }
+  .prose-chat ol {
+    @apply mb-2 list-decimal space-y-1 pl-5;
+  }
+  .prose-chat a {
+    @apply text-primary-600 underline underline-offset-2;
+  }
+  .prose-chat strong {
+    @apply font-semibold;
+  }
+  .prose-chat code {
+    @apply rounded bg-black/10 px-1.5 py-0.5 font-mono text-xs dark:bg-white/10;
+  }
+  .prose-chat pre {
+    @apply my-2 overflow-x-auto rounded-xl bg-[#0d1117] p-3 text-xs text-white;
+  }
+  .prose-chat pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+  .prose-chat table {
+    @apply my-2 w-full border-collapse text-xs;
+  }
+  .prose-chat th,
+  .prose-chat td {
+    @apply border border-border px-2 py-1 text-left;
+  }
+}

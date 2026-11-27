@@ -1,0 +1,12 @@
+.env
+.env.local
+node_modules/
+.next/
+venv/
+.venv/
+__pycache__/
+*.pyc
+chroma_db/
+.pytest_cache/
+*.log
+.DS_Store

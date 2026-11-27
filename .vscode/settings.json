@@ -1,0 +1,12 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[python]": { "editor.defaultFormatter": "ms-python.python" },
+  "python.analysis.extraPaths": ["./backend"],
+  "python.terminal.activateEnvironment": true,
+  "python.testing.pytestArgs": ["backend"],
+  "python.testing.pytestEnabled": true,
+  "eslint.workingDirectories": [{ "directory": "frontend", "changeProcessCWD": true }],
+  "tailwindCSS.experimental.classRegex": [["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]],
+  "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true }
+}

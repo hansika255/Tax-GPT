@@ -1,0 +1,36 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repo.
+# Only REQUIRED secrets are prompted for at creation. Optional integrations (Google sign-in, OpenAI,
+# Cloudinary) are added afterwards under the service's Environment tab; see DEPLOYMENT.md, section 8.
+services:
+  - type: web
+    name: taxgpt-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: starter            # chromadb + opencv + pandas are likely too heavy for the 512MB free tier
+    region: singapore        # closest Render region to India
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: MONGODB_DB_NAME
+        value: taxgpt
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: MONGODB_URI
+        sync: false          # Atlas connection string
+      - key: FRONTEND_URL
+        sync: false          # your Vercel URL, e.g. https://taxgpt.vercel.app (comma-separate several)
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
