@@ -10,3 +10,4 @@ chroma_db/
 .pytest_cache/
 *.log
 .DS_Store
+deployment.md
